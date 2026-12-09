@@ -4,3 +4,4 @@ build/
 *.dex
 *.class
 signing.keystore
+previews/

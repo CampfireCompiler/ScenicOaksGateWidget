@@ -23,19 +23,27 @@ public class GateWidgetProvider extends AppWidgetProvider {
         for (int id : ids) render(ctx, mgr, id);
     }
 
+    /** Widget layout; the 1x1 overrides this. */
+    protected int layoutRes() { return R.layout.widget_gate; }
+
+    /** Artwork shown when signed in; the 1x1 overrides this. */
+    protected int openArt() { return R.drawable.widget_open_wide; }
+
     private void render(Context ctx, AppWidgetManager mgr, int id) {
         Store s = new Store(ctx);
-        RemoteViews rv = new RemoteViews(ctx.getPackageName(), R.layout.widget_gate);
+        RemoteViews rv = new RemoteViews(ctx.getPackageName(), layoutRes());
 
         PendingIntent pi;
         if (s.isLoggedIn()) {
-            rv.setTextViewText(R.id.widget_title, "Open Gate");
+            rv.setImageViewResource(R.id.widget_image, openArt());
+            rv.setContentDescription(R.id.widget_image, "Open Gate");
             Intent i = new Intent(ctx, getClass());
             i.setAction(ACTION_OPEN);
             pi = PendingIntent.getBroadcast(ctx, 0, i,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         } else {
-            rv.setTextViewText(R.id.widget_title, "Set up");
+            rv.setImageViewResource(R.id.widget_image, R.drawable.widget_setup);
+            rv.setContentDescription(R.id.widget_image, "Set up");
             Intent i = new Intent(ctx, LoginActivity.class);
             pi = PendingIntent.getActivity(ctx, 1, i,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

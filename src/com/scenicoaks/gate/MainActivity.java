@@ -27,6 +27,8 @@ public class MainActivity extends Activity {
         store = new Store(this);
         if (!store.isLoggedIn()) { goLogin(); return; }
         setContentView(R.layout.activity_main);
+        // Re-render placed widgets so they pick up new artwork after an app update.
+        GateWidgetProvider.refreshAll(this);
 
         final TextView status = findViewById(R.id.status);
         final Button open = findViewById(R.id.open_gate);
