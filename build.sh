@@ -41,13 +41,15 @@ echo "[6/7] zipalign"
 "$BT/zipalign" -f -p 4 build/app-unsigned.apk build/app-aligned.apk
 
 echo "[7/7] sign"
-if [ ! -f build/debug.keystore ]; then
-  keytool -genkeypair -v -keystore build/debug.keystore \
+# Keystore lives outside build/ so it survives the rm -rf above; a stable key
+# means rebuilds install over the existing app without an uninstall.
+if [ ! -f "$ROOT/signing.keystore" ]; then
+  keytool -genkeypair -v -keystore "$ROOT/signing.keystore" \
     -storepass android -keypass android -alias gatekey \
     -keyalg RSA -keysize 2048 -validity 10000 \
     -dname "CN=Scenic Oaks Gate" >/dev/null 2>&1
 fi
-"$BT/apksigner" sign --ks build/debug.keystore \
+"$BT/apksigner" sign --ks "$ROOT/signing.keystore" \
   --ks-pass pass:android --key-pass pass:android \
   --out build/ScenicOaksGate.apk build/app-aligned.apk
 "$BT/apksigner" verify build/ScenicOaksGate.apk && echo "OK"
