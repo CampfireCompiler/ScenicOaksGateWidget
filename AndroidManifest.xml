@@ -31,10 +31,9 @@
         <receiver
             android:name=".GateWidgetSmall"
             android:label="Open Gate (1x1)"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.scenicoaks.gate.ACTION_OPEN"/>
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -44,10 +43,9 @@
         <receiver
             android:name=".GateWidgetLarge"
             android:label="Open Gate (2x2)"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.scenicoaks.gate.ACTION_OPEN"/>
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
