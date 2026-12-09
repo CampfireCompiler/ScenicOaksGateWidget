@@ -51,5 +51,53 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/gate_widget_2x2"/>
         </receiver>
+
+        <receiver
+            android:name=".GateWidget1x4"
+            android:label="Open Gate (1x4)"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gate_widget_1x4"/>
+        </receiver>
+
+        <receiver
+            android:name=".GateWidget1x5"
+            android:label="Open Gate (1x5)"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gate_widget_1x5"/>
+        </receiver>
+
+        <receiver
+            android:name=".GateWidget2x4"
+            android:label="Open Gate (2x4)"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gate_widget_2x4"/>
+        </receiver>
+
+        <receiver
+            android:name=".GateWidget2x5"
+            android:label="Open Gate (2x5)"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gate_widget_2x5"/>
+        </receiver>
     </application>
 </manifest>
