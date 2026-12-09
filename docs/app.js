@@ -80,7 +80,7 @@ $("verify").addEventListener("click", () => busy($("verify"), async () => {
   });
   $("code").value = "";
   if (SHORTCUT_URL) { $("add-shortcut").href = SHORTCUT_URL; $("add-steps").hidden = false; }
-  else { $("no-shortcut").hidden = false; }
+  else { $("build-steps").hidden = false; }
   status("");
   show("step-key");
 }));

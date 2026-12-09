@@ -49,7 +49,26 @@
     </ol>
     <a id="add-shortcut" class="button">Add the Open Gate shortcut</a>
     </div>
-    <p id="no-shortcut" class="note" hidden>The Open Gate shortcut isn't available yet. Check back soon; you'll sign in again then to get a fresh key.</p>
+    <div id="build-steps" hidden>
+    <p>Build it once in Apple's Shortcuts app. It takes about 5 minutes. Keep this page open so you can copy from it.</p>
+    <ol>
+      <li>Open <strong>Shortcuts</strong>, tap <strong>+</strong>, tap the name at the top, choose <strong>Rename</strong>, and type <strong>Open Gate</strong> exactly. That name is what you'll say to Siri.</li>
+      <li>Tap <strong>Search Actions</strong> at the bottom, add <strong>Text</strong>, and paste your gate key into it.</li>
+      <li>Add <strong>Get Contents of URL</strong>. Tap the URL field and enter:<br><code>https://gatesentry.herokuapp.com/solo/v2</code></li>
+      <li>Tap the arrow on that action to show more options, then set:
+        <ul>
+          <li><strong>Method:</strong> POST</li>
+          <li><strong>Headers:</strong> tap <strong>Add new header</strong>. Key <code>Content-Type</code>, value <code>application/json</code></li>
+          <li><strong>Request Body:</strong> File. Tap the File field and choose the <strong>Text</strong> variable from step 2.</li>
+        </ul>
+      </li>
+      <li>Add <strong>Get Dictionary Value</strong>. Make it read: Get <strong>Value</strong> for <code>success</code> in <strong>Contents of URL</strong>.</li>
+      <li>Add <strong>Show Result</strong>. Type <code>Gate opened: </code> and then insert the <strong>Dictionary Value</strong> variable after it.</li>
+      <li>Tap <strong>Done</strong>.</li>
+      <li><strong>Test it near the gate</strong> (running it opens the real gate). Tap the Open Gate tile, then <strong>Always Allow</strong> when asked about gatesentry.herokuapp.com. It should say <strong>Gate opened: Yes</strong> (or 1) and the gate should open. <strong>No</strong> (or 0) means your sign-in ended: sign in here again and paste the new key into the Text action.</li>
+    </ol>
+    <p class="note">Your shortcut now contains your gate key, so never share it. To help a neighbor, send them this page instead.</p>
+    </div>
 
     <h2>5. Use it</h2>
     <ul>
