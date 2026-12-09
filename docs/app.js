@@ -79,7 +79,7 @@ $("verify").addEventListener("click", () => busy($("verify"), async () => {
     sessionToken: r.token, gateId: RESIDENT_GATE, triggerType: "key",
   });
   $("code").value = "";
-  if (SHORTCUT_URL) { $("add-shortcut").href = SHORTCUT_URL; $("add-shortcut").hidden = false; }
+  if (SHORTCUT_URL) { $("add-shortcut").href = SHORTCUT_URL; $("add-steps").hidden = false; }
   else { $("no-shortcut").hidden = false; }
   status("");
   show("step-key");
