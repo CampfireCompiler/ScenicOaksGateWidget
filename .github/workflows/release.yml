@@ -28,14 +28,28 @@ jobs:
           yes | "$SDKM" --licenses >/dev/null 2>&1 || true
           "$SDKM" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
+      - name: Restore shared signing key
+        env:
+          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$SIGNING_KEYSTORE_B64" ]; then
+            echo "SIGNING_KEYSTORE_B64 secret is not set; refusing to sign with a throwaway key." >&2
+            exit 1
+          fi
+          echo "$SIGNING_KEYSTORE_B64" | base64 -d > signing.keystore
+
+      - name: Read version
+        id: version
+        run: echo "name=v$(grep -o 'versionName="[^"]*"' AndroidManifest.xml | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+
       - name: Build signed APK
         run: bash build.sh
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0' }}
-          name: Scenic Oaks Gate
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || steps.version.outputs.name }}
+          name: Scenic Oaks Gate ${{ github.ref_type == 'tag' && github.ref_name || steps.version.outputs.name }}
           files: build/ScenicOaksGate.apk
           body: |
             Signed APK for sideloading. See the README for install steps.

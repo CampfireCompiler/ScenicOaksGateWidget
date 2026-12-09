@@ -22,8 +22,7 @@ echo "[2/7] link resources + manifest"
   --manifest AndroidManifest.xml \
   build/compiled.zip \
   --java build/gen \
-  --min-sdk-version 26 --target-sdk-version 34 \
-  --version-code 1 --version-name 1.0
+  --min-sdk-version 26 --target-sdk-version 34
 
 echo "[3/7] javac"
 find src build/gen -name '*.java' > build/srcs.txt
