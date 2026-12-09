@@ -4,7 +4,7 @@
 "use strict";
 
 // iCloud link to the shared "Open Gate" shortcut. Leave empty until published.
-const SHORTCUT_URL = "";
+const SHORTCUT_URL = "https://www.icloud.com/shortcuts/82de7fdb789b418395e78344306139af";
 
 const BASE = "https://gatesentry.herokuapp.com";
 // Gate Sentry's public client keys (the same ones its own app ships with).
