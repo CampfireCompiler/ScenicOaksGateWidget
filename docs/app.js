@@ -11,6 +11,7 @@ const BASE = "https://gatesentry.herokuapp.com";
 const APP_ID = "iKSHEDKHIQr4rM2tH2NlNQ6Eh5CAdFLgvztTv6Ci";
 const JS_KEY = "nEIo4jcgBKldVGXLtAOm13CETimYiBqsua0bEQkH";
 const SCENIC_OAKS = "hI5cdTxlBX";
+const RESIDENT_GATE = 2; // Scenic Oaks Main Gate (resident)
 
 const $ = (id) => document.getElementById(id);
 const status = (msg, kind) => { $("status").textContent = msg || ""; $("status").className = kind || ""; };
@@ -71,7 +72,12 @@ $("verify").addEventListener("click", () => busy($("verify"), async () => {
     return;
   }
 
-  $("key").value = JSON.stringify({ token: r.token, userId: r.userId || me.objectId, hostId: hostId });
+  // The gate key is the complete body of the open-gate request, so the
+  // shortcut only has to send it to /solo/v2.
+  $("key").value = JSON.stringify({
+    communityId: SCENIC_OAKS, hostId: hostId, userId: r.userId || me.objectId,
+    sessionToken: r.token, gateId: RESIDENT_GATE, triggerType: "key",
+  });
   $("code").value = "";
   if (SHORTCUT_URL) { $("add-shortcut").href = SHORTCUT_URL; $("add-shortcut").hidden = false; }
   else { $("no-shortcut").hidden = false; }
