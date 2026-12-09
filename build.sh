@@ -4,8 +4,12 @@ set -euo pipefail
 SDK=${ANDROID_SDK_ROOT:-/opt/android-sdk}
 BT=$SDK/build-tools/34.0.0
 ANDROID_JAR=$SDK/platforms/android-34/android.jar
-# The build-tools 34 d8 does not run correctly on JDK 25; use JDK 17.
-export JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}
+# The build-tools 34 d8 breaks on newer JDKs (25+), so insist on JDK 17. Use
+# JAVA_HOME if it already is 17 (as in CI); otherwise fall back to JDK17_HOME
+# or the standard Debian/Ubuntu path.
+if ! "${JAVA_HOME:-/nonexistent}/bin/java" -version 2>&1 | grep -q 'version "17'; then
+  export JAVA_HOME=${JDK17_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}
+fi
 export PATH="$JAVA_HOME/bin:$PATH"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"

@@ -9,13 +9,7 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Scenic Oaks Gate"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:paddingBottom="16dp"/>
+        <include layout="@layout/header"/>
 
         <TextView
             android:layout_width="wrap_content"

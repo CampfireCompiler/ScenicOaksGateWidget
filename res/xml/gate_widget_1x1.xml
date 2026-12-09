@@ -6,6 +6,7 @@
     android:targetCellHeight="1"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_gate"
-    android:previewImage="@drawable/ic_gate"
+    android:previewImage="@drawable/ic_oak"
+    android:previewLayout="@layout/widget_gate"
     android:resizeMode="none"
     android:widgetCategory="home_screen"/>

@@ -6,7 +6,9 @@
     android:gravity="center_horizontal"
     android:padding="24dp">
 
-    <View
+    <include layout="@layout/header"/>
+
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"/>
@@ -30,7 +32,7 @@
         android:textSize="16sp"
         android:text=""/>
 
-    <View
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"/>
