@@ -5,11 +5,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -23,8 +20,6 @@ public class MainActivity extends Activity {
     private final ExecutorService exec = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private Store store;
-    private LinearLayout list;
-    private TextView status;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -32,76 +27,22 @@ public class MainActivity extends Activity {
         store = new Store(this);
         if (!store.isLoggedIn()) { goLogin(); return; }
         setContentView(R.layout.activity_main);
-        list = findViewById(R.id.gate_list);
-        status = findViewById(R.id.status);
 
+        final TextView status = findViewById(R.id.status);
+        final Button open = findViewById(R.id.open_gate);
         Button logout = findViewById(R.id.logout);
-        logout.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                store.clear();
-                GateWidgetProvider.refreshAll(MainActivity.this);
-                goLogin();
-            }
-        });
 
-        renderGates();
-    }
-
-    private void renderGates() {
-        list.removeAllViews();
-        try {
-            JSONArray gates = new JSONArray(store.getGatesJson());
-            if (gates.length() == 0) {
-                TextView t = new TextView(this);
-                t.setText("No gates found on your account.");
-                list.addView(t);
-                return;
-            }
-            for (int i = 0; i < gates.length(); i++) {
-                JSONObject g = gates.getJSONObject(i);
-                final int gid = g.getInt("gateId");
-                final String name = g.optString("name", "Gate " + gid);
-                list.addView(gateRow(gid, name));
-            }
-        } catch (Exception e) {
-            status.setText("Could not read gates: " + e.getMessage());
+        final int gid = residentGateId();
+        final String name = store.getDefaultGateName();
+        if (gid < 0) {
+            open.setEnabled(false);
+            status.setText("No gate is configured on your account.");
         }
-    }
 
-    private View gateRow(final int gid, final String name) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, 12, 0, 12);
-
-        final TextView star = new TextView(this);
-        boolean isDefault = store.getDefaultGateId() == gid;
-        star.setText(isDefault ? "★" : "☆");
-        star.setTextSize(24);
-        star.setPadding(0, 0, 24, 0);
-        star.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                store.setDefaultGate(gid, name);
-                GateWidgetProvider.refreshAll(MainActivity.this);
-                renderGates();
-            }
-        });
-        row.addView(star);
-
-        TextView label = new TextView(this);
-        label.setText(name);
-        label.setTextSize(16);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        label.setLayoutParams(lp);
-        row.addView(label);
-
-        Button open = new Button(this);
-        open.setText("Open");
         open.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 open.setEnabled(false);
-                status.setText("Opening " + name + "...");
+                status.setText("Opening...");
                 exec.execute(new Runnable() { public void run() {
                     boolean ok;
                     try { ok = GateApi.openGate(store, gid); }
@@ -109,7 +50,7 @@ public class MainActivity extends Activity {
                     final boolean res = ok;
                     main.post(new Runnable() { public void run() {
                         open.setEnabled(true);
-                        status.setText(res ? name + " opened." : "Failed to open " + name + ".");
+                        status.setText(res ? name + " opened." : "Failed to open. Try again.");
                         Toast.makeText(MainActivity.this,
                                 res ? name + " opened" : "Open failed",
                                 Toast.LENGTH_SHORT).show();
@@ -117,8 +58,29 @@ public class MainActivity extends Activity {
                 }});
             }
         });
-        row.addView(open);
-        return row;
+
+        logout.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                store.clear();
+                GateWidgetProvider.refreshAll(MainActivity.this);
+                goLogin();
+            }
+        });
+    }
+
+    /** The resident (non-visitor) gate, chosen at login; falls back to the first gate. */
+    private int residentGateId() {
+        int id = store.getDefaultGateId();
+        if (id >= 0) return id;
+        try {
+            JSONArray gates = new JSONArray(store.getGatesJson());
+            for (int i = 0; i < gates.length(); i++) {
+                JSONObject g = gates.getJSONObject(i);
+                if (!g.optBoolean("visitor", false)) return g.getInt("gateId");
+            }
+            if (gates.length() > 0) return gates.getJSONObject(0).getInt("gateId");
+        } catch (Exception ignored) {}
+        return -1;
     }
 
     private void goLogin() {
