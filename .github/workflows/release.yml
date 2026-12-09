@@ -4,6 +4,8 @@ on:
   push:
     tags:
       - 'v*'
+    branches:
+      - release
 
 permissions:
   contents: write
@@ -32,7 +34,8 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          name: Scenic Oaks Gate ${{ github.ref_name }}
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0' }}
+          name: Scenic Oaks Gate
           files: build/ScenicOaksGate.apk
           body: |
             Signed APK for sideloading. See the README for install steps.
