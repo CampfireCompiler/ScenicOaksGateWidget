@@ -36,7 +36,8 @@ jobs:
             echo "SIGNING_KEYSTORE_B64 secret is not set; refusing to sign with a throwaway key." >&2
             exit 1
           fi
-          echo "$SIGNING_KEYSTORE_B64" | base64 -d > signing.keystore
+          # Strip any whitespace or line breaks picked up when pasting the secret.
+          printf '%s' "$SIGNING_KEYSTORE_B64" | tr -d ' \r\n\t' | base64 -d > signing.keystore
 
       - name: Read version
         id: version
