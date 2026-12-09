@@ -8,46 +8,18 @@ It talks to the same Gate Sentry backend the official app uses. You sign in once
 with the email one-time-code flow; the app stores the session token and opens the
 gate with a single authenticated request.
 
+## Download
+
+Get the latest signed APK from the releases page:
+
+**[Download ScenicOaksGate.apk (latest release)](https://github.com/ErrorF002/ScenicOaksGateWidget/releases/latest/download/ScenicOaksGate.apk)**
+
+Then follow the sideloading steps below to install it.
+
 ## Features
 
 - Passwordless email-code login (same flow as the Gate Sentry app).
 - Auto-discovers your host, community, and gates after login.
-- Main screen lists your gates with an Open button each.
-- Home-screen widget: one tap opens your chosen gate, with a success/failure toast.
-
-## How it works
-
-Opening a gate is a single request:
-
-```
-POST https://gatesentry.herokuapp.com/solo/v2
-Content-Type: application/json
-
-{"communityId": "...", "hostId": "...", "userId": "...",
- "sessionToken": "...", "gateId": <n>, "triggerType": "key"}
-```
-
-Login uses `/auth/verify/request` (emails a code) and `/auth/verify/confirm`
-(returns a session token). Account details are read from the Parse REST API.
-No personal credentials are committed to this repo; everything is entered at
-runtime and stored in the app's private storage.
-
-## Build
-
-No Gradle required. Needs the Android SDK build-tools, a platform (android-34),
-and JDK 17 (the bundled `d8` does not run on JDK 25).
-
-```bash
-export JAVA_HOME=/path/to/jdk-17
-bash build.sh
-# -> build/ScenicOaksGate.apk  (debug-signed)
-```
-
-Install:
-
-```bash
-adb install -r build/ScenicOaksGate.apk
-```
 
 ## Installing (sideloading) the APK
 
@@ -85,8 +57,9 @@ APK, Option A is enough.
 
 ## Add the widget
 
-Long-press the home screen > Widgets > Scenic Oaks Gate > drag it out. In the app,
-tap the star next to the gate you want the widget to control.
+Long-press the home screen > Widgets > Scenic Oaks Gate. Two sizes are offered,
+**Open Gate (1x1)** and **Open Gate (2x2)**; drag either onto the home screen.
+One tap opens the gate, with a success/failure toast.
 
 ## Notes
 

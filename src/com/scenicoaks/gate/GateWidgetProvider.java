@@ -11,6 +11,10 @@ import android.os.Looper;
 import android.widget.RemoteViews;
 import android.widget.Toast;
 
+/**
+ * Base widget behavior. Two concrete sizes extend this: GateWidgetSmall (1x1)
+ * and GateWidgetLarge (2x2). Tapping opens the resident gate.
+ */
 public class GateWidgetProvider extends AppWidgetProvider {
     public static final String ACTION_OPEN = "com.scenicoaks.gate.ACTION_OPEN";
 
@@ -25,15 +29,13 @@ public class GateWidgetProvider extends AppWidgetProvider {
 
         PendingIntent pi;
         if (s.isLoggedIn()) {
-            rv.setTextViewText(R.id.widget_title, s.getDefaultGateName());
-            rv.setTextViewText(R.id.widget_sub, "Tap to open");
-            Intent i = new Intent(ctx, GateWidgetProvider.class);
+            rv.setTextViewText(R.id.widget_title, "Open Gate");
+            Intent i = new Intent(ctx, getClass());
             i.setAction(ACTION_OPEN);
             pi = PendingIntent.getBroadcast(ctx, 0, i,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         } else {
             rv.setTextViewText(R.id.widget_title, "Set up");
-            rv.setTextViewText(R.id.widget_sub, "Tap to sign in");
             Intent i = new Intent(ctx, LoginActivity.class);
             pi = PendingIntent.getActivity(ctx, 1, i,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -77,12 +79,16 @@ public class GateWidgetProvider extends AppWidgetProvider {
         }});
     }
 
-    /** Re-render every placed widget (call after login/logout or default change). */
+    /** Re-render every placed widget of both sizes (after login/logout). */
     public static void refreshAll(Context ctx) {
+        refresh(ctx, GateWidgetSmall.class);
+        refresh(ctx, GateWidgetLarge.class);
+    }
+
+    private static void refresh(Context ctx, Class<?> cls) {
         AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
-        ComponentName cn = new ComponentName(ctx, GateWidgetProvider.class);
-        int[] ids = mgr.getAppWidgetIds(cn);
-        Intent i = new Intent(ctx, GateWidgetProvider.class);
+        int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, cls));
+        Intent i = new Intent(ctx, cls);
         i.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
         i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
         ctx.sendBroadcast(i);
