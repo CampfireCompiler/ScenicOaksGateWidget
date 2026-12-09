@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://gatesentry.herokuapp.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Scenic Oaks Gate (unofficial): iPhone setup</title>
+<link rel="icon" href="oak.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Scenic Oaks</h1>
+    <img src="oak.svg" alt="" class="oak">
+  </header>
+  <p class="sub">Gate opener for iPhone, <strong>unofficial</strong></p>
+
+  <section id="step-email">
+    <h2>1. Sign in with your email</h2>
+    <p>Use the email address on your Gate Sentry account. A one-time code will be emailed to you.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email">
+    <button id="send">Email me a code</button>
+  </section>
+
+  <section id="step-code" hidden>
+    <h2>2. Enter the code</h2>
+    <p>Check your email (and spam) for the code, then enter it here.</p>
+    <label for="code">Code</label>
+    <input id="code" type="text" autocomplete="one-time-code" inputmode="numeric" spellcheck="false">
+    <button id="verify">Sign in</button>
+    <button id="restart" class="link">Use a different email</button>
+  </section>
+
+  <section id="step-key" hidden>
+    <h2>3. Copy your gate key</h2>
+    <p>Your gate key is ready. It works like a gate remote: <strong>anyone who has it can open the gate as you</strong>, so don't send it to anyone.</p>
+    <textarea id="key" readonly rows="4"></textarea>
+    <button id="copy">Copy gate key</button>
+
+    <h2>4. Add the Open Gate shortcut</h2>
+    <ol>
+      <li>Tap the button below. It opens Apple's Shortcuts app.</li>
+      <li>Tap <strong>Add Shortcut</strong>. When asked for your gate key, tap the box, choose <strong>Paste</strong>, and tap <strong>Add Shortcut</strong> again.</li>
+      <li>The first time you run it, tap <strong>Always Allow</strong> when it asks to connect to gatesentry.herokuapp.com.</li>
+    </ol>
+    <a id="add-shortcut" class="button" hidden>Add the Open Gate shortcut</a>
+    <p id="no-shortcut" class="note" hidden>The shortcut link isn't published yet. Keep this page open, or come back later and sign in again to get a new key.</p>
+
+    <h2>5. Use it</h2>
+    <ul>
+      <li><strong>Driving:</strong> say "Hey Siri, Open Gate" (works with CarPlay).</li>
+      <li><strong>Widget:</strong> long-press the Home Screen, tap Edit, Add Widget, Shortcuts, then pick Open Gate.</li>
+      <li>Also works from Control Center, the Action button, and Back Tap (Settings, Accessibility, Touch, Back Tap).</li>
+    </ul>
+    <p class="note">If it ever says the gate did not open, your sign-in has ended. Come back here, sign in again, then delete Open Gate from Shortcuts and add it again with the new key.</p>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <footer>
+    <p><strong>How this page works:</strong> it runs entirely in your browser and talks only to Gate Sentry's server. Nothing is stored or sent anywhere else, and closing the page forgets everything. The <a href="https://github.com/CampfireCompiler/ScenicOaksGateWidget">source code is public</a>.</p>
+    <p><strong>Disclaimer:</strong> an unofficial personal project, not affiliated with, endorsed by, or supported by Gate Sentry or the Scenic Oaks community or its management. Provided "as is" with no warranties of any kind. Use at your own risk; the author is not liable for any damage, loss, lockout, or account issue. Always keep the official Gate Sentry app or another way through the gate available.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

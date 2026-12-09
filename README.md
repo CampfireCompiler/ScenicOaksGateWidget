@@ -20,7 +20,7 @@ gate with a single authenticated request.
 
 Get the latest signed APK from the releases page:
 
-**[Download ScenicOaksGate.apk (latest release)](https://github.com/ErrorF002/ScenicOaksGateWidget/releases/latest/download/ScenicOaksGate.apk)**
+**[Download ScenicOaksGate.apk (latest release)](https://github.com/CampfireCompiler/ScenicOaksGateWidget/releases/latest/download/ScenicOaksGate.apk)**
 
 Then follow the sideloading steps below to install it.
 
@@ -69,6 +69,16 @@ Long-press the home screen > Widgets > Scenic Oaks Gate and drag one onto the
 home screen. Sizes offered: **Open Gate (1x1)** and **(2x2)** show the label on
 the tree; **(1x4)**, **(1x5)**, **(2x4)** and **(2x5)** show a wide "Open Gate"
 banner beside the tree. One tap opens the gate, with a success/failure toast.
+
+## iPhone
+
+There's no iPhone app, but iPhone users can get the same one-tap (or "Hey Siri, Open Gate") opening with Apple's
+built-in Shortcuts app. Sign in at the setup page, copy your gate key, and add the Open Gate shortcut:
+
+**[Scenic Oaks Gate iPhone setup](https://campfirecompiler.github.io/ScenicOaksGateWidget/)**
+
+The page (in `docs/`) runs entirely in your browser and talks only to Gate Sentry; nothing is stored or sent
+anywhere else. Your gate key works like a gate remote, so never share it or your copy of the shortcut.
 
 ## Notes
 
