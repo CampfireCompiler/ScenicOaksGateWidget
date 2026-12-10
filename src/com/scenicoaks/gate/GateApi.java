@@ -171,6 +171,22 @@ public class GateApi {
         public int defaultGateId;
     }
 
+    /**
+     * Checks an imported key without opening the gate: returns null if the
+     * token is a live session for hostId, otherwise a reason to show the user.
+     */
+    public static String checkKey(String token, String hostId) throws Exception {
+        JSONObject me = parseGet("users/me", token, null);
+        if (!me.has("objectId")) {
+            return "This key has expired. Ask the person who shared it to export a fresh one.";
+        }
+        JSONObject h = me.optJSONObject("hostId");
+        if (h == null || !hostId.equals(h.optString("objectId"))) {
+            return "This key doesn't match its household.";
+        }
+        return null;
+    }
+
     // ---- open a gate -------------------------------------------------------
 
     /** Returns true if the server reported success. */

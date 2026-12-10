@@ -6,6 +6,17 @@
     android:gravity="center_horizontal"
     android:padding="24dp">
 
+    <ImageButton
+        android:id="@+id/settings"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="end"
+        android:layout_marginTop="-12dp"
+        android:layout_marginEnd="-12dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_settings"
+        android:contentDescription="Settings"/>
+
     <include layout="@layout/header"/>
 
     <FrameLayout

@@ -79,11 +79,21 @@ $("verify").addEventListener("click", () => busy($("verify"), async () => {
     sessionToken: r.token, gateId: RESIDENT_GATE, triggerType: "key",
   });
   $("code").value = "";
+  $("key-copy").hidden = false;
   if (SHORTCUT_URL) { $("add-shortcut").href = SHORTCUT_URL; $("add-steps").hidden = false; }
   else { $("build-steps").hidden = false; }
   status("");
   show("step-key");
 }));
+
+// A household member who already has a key skips sign-in entirely.
+$("have-key").addEventListener("click", () => {
+  $("key-copy").hidden = true;
+  if (SHORTCUT_URL) { $("add-shortcut").href = SHORTCUT_URL; $("add-steps").hidden = false; }
+  else { $("build-steps").hidden = false; }
+  status("");
+  show("step-key");
+});
 
 $("restart").addEventListener("click", () => { $("code").value = ""; status(""); show("step-email"); $("email").focus(); });
 

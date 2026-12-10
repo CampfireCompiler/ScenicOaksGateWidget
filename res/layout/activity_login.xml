@@ -15,6 +15,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Sign in with the code emailed to you."
+            android:paddingBottom="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Requesting a code signs out every other phone using this account. If someone in your household already has the gate working, import their key instead."
+            android:textColor="#5A665C"
             android:paddingBottom="16dp"/>
 
         <EditText
@@ -50,5 +57,14 @@
             android:layout_height="wrap_content"
             android:paddingTop="20dp"
             android:text=""/>
+
+        <Button
+            android:id="@+id/import_key"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:textColor="#355E3B"
+            android:text="Import a key from your household"/>
     </LinearLayout>
 </ScrollView>

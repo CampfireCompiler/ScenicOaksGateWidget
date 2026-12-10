@@ -23,6 +23,8 @@
     <label for="email">Email</label>
     <input id="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" inputmode="email">
     <button id="send">Email me a code</button>
+    <p class="note"><strong>Sharing with family?</strong> Each new sign-in signs out every other phone on the account, so only one person should sign in. Everyone else uses that person's key: in the Android app it's under the gear menu, Export key.</p>
+    <button id="have-key" class="link">I already have a key from my household</button>
   </section>
 
   <section id="step-code" hidden>
@@ -35,10 +37,13 @@
   </section>
 
   <section id="step-key" hidden>
+    <div id="key-copy">
     <h2>3. Copy your gate key</h2>
     <p>Your gate key is ready. It's the complete open-gate request for your household, and it works like a gate remote: <strong>anyone who has it can open the gate as you</strong>, so don't send it to anyone.</p>
     <textarea id="key" readonly rows="6"></textarea>
     <button id="copy">Copy gate key</button>
+    <p class="note">To share this with your household, send it privately (for example, in a text). Android phones use the app's gear menu, Import key. Don't sign in again on other phones; that would end this key.</p>
+    </div>
 
     <h2>4. Add the Open Gate shortcut</h2>
     <div id="add-steps" hidden>

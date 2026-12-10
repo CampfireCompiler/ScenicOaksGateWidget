@@ -33,6 +33,9 @@ public class LoginActivity extends Activity {
 
         email.setText(store.getEmail());
 
+        findViewById(R.id.import_key).setOnClickListener(v ->
+                KeyTransfer.showImport(this, this::goMain));
+
         send.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 final String em = email.getText().toString().trim();

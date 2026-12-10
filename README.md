@@ -80,7 +80,17 @@ built-in Shortcuts app. Sign in at the setup page, copy your gate key, and add t
 The page (in `docs/`) runs entirely in your browser and talks only to Gate Sentry; nothing is stored or sent
 anywhere else. Your gate key works like a gate remote, so never share it or your copy of the shortcut.
 
+## Sharing with your household
+
+Each emailed-code sign-in ends the account's previous session, so only one person in a household should sign in.
+Everyone else shares that key: in the Android app, tap the gear and choose **Export key**; family members tap
+**Import a key from your household** on the sign-in screen (or the gear, **Import key**). iPhone users paste the same
+key into the Open Gate shortcut and choose "I already have a key" on the setup page. If anyone signs in again, the
+shared key stops working everywhere and needs to be exported and shared again.
+
 ## Notes
+
+- The gear icon is from Google's Material Icons (Apache License 2.0).
 
 - The session token is a Parse revocable session; it does not expire on a timer
   but dies if you log out in the official app or an admin revokes sessions. Just

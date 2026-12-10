@@ -7,6 +7,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -59,6 +61,19 @@ public class MainActivity extends Activity {
                     }});
                 }});
             }
+        });
+
+        final ImageButton settings = findViewById(R.id.settings);
+        settings.setOnClickListener(v -> {
+            PopupMenu menu = new PopupMenu(this, settings);
+            menu.getMenu().add(0, 1, 0, "Export key");
+            menu.getMenu().add(0, 2, 1, "Import key");
+            menu.setOnMenuItemClickListener(item -> {
+                if (item.getItemId() == 1) KeyTransfer.showExport(this, store, gid);
+                else KeyTransfer.showImport(this, this::recreate);
+                return true;
+            });
+            menu.show();
         });
 
         logout.setOnClickListener(new View.OnClickListener() {
